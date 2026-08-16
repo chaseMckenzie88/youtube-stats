@@ -1,0 +1,118 @@
+<!doctype html>
+<html dark>
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube Stats — panel preview</title>
+    <link rel="stylesheet" href="../src/stats.css" />
+    <style>
+      /* Stands in for the YouTube page behind the dialog. */
+      html, body { margin: 0; height: 100%; }
+      body { background: #0f0f0f; font-family: "Roboto", system-ui, sans-serif; }
+      html:not([dark]) body { background: #f9f9f9; }
+      .devbar { position: fixed; top: 12px; left: 12px; z-index: 10000; display: flex; gap: 8px; align-items: center; }
+      .devbar button:not(.ytst-btn) { font: 500 13px system-ui; padding: 7px 12px; border-radius: 18px; border: 0; cursor: pointer; background: #383838; color: #fff; }
+      html:not([dark]) .devbar button:not(.ytst-btn) { background: #e5e5e5; color: #0f0f0f; }
+      .ytst-scrim { opacity: 1; visibility: visible; pointer-events: auto; }
+      .ytst-panel { transform: none; }
+    </style>
+  </head>
+  <body>
+    <div class="devbar">
+      <button id="theme">Toggle theme</button>
+      <button id="dataset">Toggle dataset</button>
+      <span class="ytst-root"><button class="ytst-btn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h12a1 1 0 0 1 0 2h-.35l-4.4 8 4.4 8H18a1 1 0 0 1 0 2H6a1 1 0 0 1 0-2h.35l4.4-8-4.4-8H6a1 1 0 0 1 0-2z"/></svg><span class="ytst-btn-text">312h</span></button></span>
+    </div>
+
+    <div class="ytst-scrim ytst-open">
+      <div class="ytst-panel ytst-root" role="dialog" aria-label="YouTube Stats">
+        <header class="ytst-panel-head">
+          <div class="ytst-title">
+            <svg class="ytst-logo" viewBox="0 0 28.57 20" aria-hidden="true">
+              <path fill="#f03" d="M27.97 3.12A3.6 3.6 0 0 0 25.45.6C23.22 0 14.28 0 14.28 0S5.35 0 3.12.6A3.6 3.6 0 0 0 .59 3.12C0 5.35 0 10 0 10s0 4.65.59 6.88a3.6 3.6 0 0 0 2.53 2.52C5.35 20 14.28 20 14.28 20s8.94 0 11.17-.6a3.6 3.6 0 0 0 2.52-2.52C28.57 14.65 28.57 10 28.57 10s0-4.65-.6-6.88z" />
+              <path fill="#fff" d="M11.43 14.29 18.85 10l-7.42-4.29z" />
+            </svg>
+            <span>Stats</span>
+          </div>
+          <button class="ytst-icon-btn" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="m12.7 12 5.6 5.6-.7.7-5.6-5.6-5.6 5.6-.7-.7 5.6-5.6-5.6-5.6.7-.7 5.6 5.6 5.6-5.6.7.7z" /></svg>
+          </button>
+        </header>
+        <div class="ytst-content" id="content"></div>
+        <footer class="ytst-panel-foot">
+          <span class="ytst-since">Tracking since Mar 14, 2026</span>
+          <span class="ytst-foot-actions">
+            <button class="ytst-link-btn">Export data</button>
+            <button class="ytst-link-btn ytst-danger">Reset stats</button>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="../src/view.js"></script>
+    <script>
+      const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+      const avatar = (hue) => "data:image/svg+xml;charset=utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="72" height="72" fill="hsl(${hue} 55% 45%)"/></svg>`);
+
+      const full = {
+        totalVideos: 1284,
+        totalSeconds: 312 * 3600 + 4 * 60,
+        startedAt: Date.now() - 138 * 864e5,
+        channels: [
+          { id: "1", name: "Starter Story", avatar: avatar(210), url: "#", seconds: 42 * 3600 + 10 * 60, videos: 118 },
+          { id: "2", name: "Developer Dank", avatar: avatar(20), url: "#", seconds: 31 * 3600 + 40 * 60, videos: 96 },
+          { id: "3", name: "Justin Sung", avatar: avatar(150), url: "#", seconds: 24 * 3600, videos: 61 },
+          { id: "4", name: "Joe Bartolozzi", avatar: avatar(280), url: "#", seconds: 15 * 3600 + 20 * 60, videos: 44 },
+          { id: "5", name: "Watch Me Beat It", avatar: avatar(330), url: "#", seconds: 9 * 3600 + 5 * 60, videos: 27 },
+        ],
+        categories: [
+          { name: "Gaming", seconds: 118 * 3600, videos: 402 },
+          { name: "Science & Technology", seconds: 71 * 3600, videos: 214 },
+          { name: "Education", seconds: 54 * 3600, videos: 168 },
+          { name: "Music", seconds: 33 * 3600, videos: 291 },
+          { name: "Comedy", seconds: 21 * 3600, videos: 96 },
+          { name: "People & Blogs", seconds: 9 * 3600, videos: 61 },
+          { name: "Entertainment", seconds: 4 * 3600, videos: 33 },
+          { name: "Howto & Style", seconds: 2 * 3600, videos: 19 },
+        ],
+        daily: [
+          { date: day(6), seconds: 4200 }, { date: day(5), seconds: 9100 }, { date: day(4), seconds: 2400 },
+          { date: day(3), seconds: 11800 }, { date: day(2), seconds: 6300 }, { date: day(1), seconds: 15200 },
+          { date: day(0), seconds: 5400 },
+        ],
+      };
+
+      const sparse = {
+        totalVideos: 3, totalSeconds: 1840, startedAt: Date.now() - 2 * 864e5,
+        channels: [{ id: "1", name: "Some Channel With A Really Long Name That Wraps", avatar: "", url: "#", seconds: 1200, videos: 2 }],
+        categories: [{ name: "Gaming", seconds: 1200, videos: 2 }, { name: "Music", seconds: 640, videos: 1 }],
+        daily: [day(6), day(5), day(4), day(3), day(2), day(1), day(0)].map((d, i) => ({ date: d, seconds: i > 4 ? 900 : 0 })),
+      };
+
+      // ?theme=light and ?data=sparse let a headless screenshot hit each state.
+      const q = new URLSearchParams(location.search);
+      if (q.get("theme") === "light") document.documentElement.removeAttribute("dark");
+      if (q.get("clean")) document.querySelector(".devbar").remove(); // for README captures
+      let showFull = q.get("data") !== "sparse";
+      const paint = () => YTStatsView.render(document.getElementById("content"), showFull ? full : sparse);
+      paint();
+      if (q.get("debug")) {
+        const panel = document.querySelector(".ytst-panel");
+        const content = document.querySelector(".ytst-content");
+        const grid = document.querySelector(".ytst-grid");
+        const box = document.createElement("pre");
+        box.style.cssText = "position:fixed;bottom:0;left:0;z-index:99999;background:#000;color:#0f0;font:12px monospace;padding:8px;margin:0";
+        box.textContent = [
+          `innerWidth       ${innerWidth}`,
+          `panel.offsetWidth ${panel.offsetWidth}`,
+          `panel css width   ${getComputedStyle(panel).width}`,
+          `content.clientW   ${content.clientWidth} scrollW ${content.scrollWidth}`,
+          `grid cols         ${getComputedStyle(grid).gridTemplateColumns}`,
+          `matches <=780     ${matchMedia("(max-width: 780px)").matches}`,
+        ].join("\n");
+        document.body.appendChild(box);
+      }
+      document.getElementById("theme").onclick = () => document.documentElement.toggleAttribute("dark");
+      document.getElementById("dataset").onclick = () => { showFull = !showFull; paint(); };
+    </script>
+  </body>
+</html>

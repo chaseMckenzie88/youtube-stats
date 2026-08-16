@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stats.css" />
+    <style>
+      html, body { margin: 0; }
+      body { width: 380px; }
+      .ytst-popup {
+        background: var(--ytst-surface);
+        color: var(--ytst-text);
+        font-family: "Roboto", system-ui, "Segoe UI", Arial, sans-serif;
+      }
+      .ytst-popup .ytst-content { max-height: 480px; padding-bottom: 8px; }
+      .ytst-popup .ytst-panel-head { padding: 14px 16px 10px; }
+      .ytst-popup .ytst-panel-foot { padding: 8px 10px 8px 16px; }
+      .ytst-popup .ytst-content { padding-left: 16px; padding-right: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="ytst-root ytst-compact ytst-popup" id="root">
+      <header class="ytst-panel-head">
+        <div class="ytst-title">
+          <svg class="ytst-logo" viewBox="0 0 28.57 20" aria-hidden="true">
+            <path fill="#f03" d="M27.97 3.12A3.6 3.6 0 0 0 25.45.6C23.22 0 14.28 0 14.28 0S5.35 0 3.12.6A3.6 3.6 0 0 0 .59 3.12C0 5.35 0 10 0 10s0 4.65.59 6.88a3.6 3.6 0 0 0 2.53 2.52C5.35 20 14.28 20 14.28 20s8.94 0 11.17-.6a3.6 3.6 0 0 0 2.52-2.52C28.57 14.65 28.57 10 28.57 10s0-4.65-.6-6.88z" />
+            <path fill="#fff" d="M11.43 14.29 18.85 10l-7.42-4.29z" />
+          </svg>
+          <span>Stats</span>
+        </div>
+      </header>
+      <div class="ytst-content" id="content"></div>
+      <footer class="ytst-panel-foot">
+        <span class="ytst-since" id="since"></span>
+        <span class="ytst-foot-actions">
+          <button class="ytst-link-btn" id="export">Export</button>
+          <button class="ytst-link-btn ytst-danger" id="reset">Reset</button>
+        </span>
+      </footer>
+    </div>
+    <script src="view.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

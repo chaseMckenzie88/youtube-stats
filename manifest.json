@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Stats",
+  "version": "1.0.0",
+  "description": "Tracks how much you actually watch on YouTube — videos, hours, categories, and your top creators — in a panel that looks like it shipped with YouTube.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": {
+    "default_title": "YouTube Stats",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["src/bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["src/view.js", "src/tracker.js", "src/panel.js"],
+      "css": ["src/stats.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
